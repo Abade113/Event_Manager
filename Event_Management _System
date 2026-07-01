@@ -1,0 +1,324 @@
+# ============================================
+# Event Management System
+# ============================================
+
+events = []
+
+
+# -----------------------------
+# Find Event
+# -----------------------------
+def find_event(name):
+    for event in events:
+        if event["name"].lower() == name.lower():
+            return event
+    return None
+
+
+# -----------------------------
+# Check Event Clash
+# -----------------------------
+def check_clash(date, time, location):
+    for event in events:
+        if (event["date"] == date and
+                event["time"] == time and
+                event["location"].lower() == location.lower()):
+            return True
+    return False
+
+
+# -----------------------------
+# Add Event
+# -----------------------------
+def add_event():
+    print("\n--- Add Event ---")
+
+    name = input("Event Name: ")
+
+    if find_event(name):
+        print("Error: Event already exists.")
+        return
+
+    date = input("Date (DD/MM/YYYY): ")
+    time = input("Time (HH:MM): ")
+    location = input("Location: ")
+
+    if check_clash(date, time, location):
+        print("Error: Another event already exists at this venue and time.")
+        return
+
+    description = input("Description: ")
+
+    event = {
+        "name": name,
+        "date": date,
+        "time": time,
+        "location": location,
+        "description": description,
+        "attendees": []
+    }
+
+    events.append(event)
+    print("Event added successfully!")
+
+
+# -----------------------------
+# Update Event
+# -----------------------------
+def update_event():
+    print("\n--- Update Event ---")
+
+    name = input("Enter event name: ")
+
+    event = find_event(name)
+
+    if not event:
+        print("Event not found.")
+        return
+
+    print("""
+1. Name
+2. Date
+3. Time
+4. Location
+5. Description
+    """)
+
+    choice = input("Choose field to update: ")
+
+    if choice == "1":
+        event["name"] = input("New name: ")
+
+    elif choice == "2":
+        new_date = input("New date: ")
+
+        if check_clash(new_date, event["time"], event["location"]):
+            print("Error: Event clash detected.")
+            return
+
+        event["date"] = new_date
+
+    elif choice == "3":
+        new_time = input("New time: ")
+
+        if check_clash(event["date"], new_time, event["location"]):
+            print("Error: Event clash detected.")
+            return
+
+        event["time"] = new_time
+
+    elif choice == "4":
+        new_location = input("New location: ")
+
+        if check_clash(event["date"], event["time"], new_location):
+            print("Error: Event clash detected.")
+            return
+
+        event["location"] = new_location
+
+    elif choice == "5":
+        event["description"] = input("New description: ")
+
+    else:
+        print("Invalid choice.")
+        return
+
+    print("Event updated successfully.")
+
+
+# -----------------------------
+# Delete Event
+# -----------------------------
+def delete_event():
+    print("\n--- Delete Event ---")
+
+    name = input("Enter event name: ")
+
+    event = find_event(name)
+
+    if event:
+        events.remove(event)
+        print("Event deleted successfully.")
+    else:
+        print("Event not found.")
+
+
+# -----------------------------
+# Add Attendee
+# -----------------------------
+def add_attendee():
+    print("\n--- Register Attendee ---")
+
+    event_name = input("Event Name: ")
+
+    event = find_event(event_name)
+
+    if not event:
+        print("Event not found.")
+        return
+
+    attendee = {
+        "name": input("Attendee Name: "),
+        "phone": input("Phone Number: "),
+        "email": input("Email: ")
+    }
+
+    event["attendees"].append(attendee)
+
+    print("Attendee registered successfully.")
+
+
+# -----------------------------
+# Update Attendee
+# -----------------------------
+def update_attendee():
+    print("\n--- Update Attendee ---")
+
+    event_name = input("Event Name: ")
+
+    event = find_event(event_name)
+
+    if not event:
+        print("Event not found.")
+        return
+
+    attendee_name = input("Attendee Name: ")
+
+    for attendee in event["attendees"]:
+        if attendee["name"].lower() == attendee_name.lower():
+
+            print("""
+1. Name
+2. Phone
+3. Email
+            """)
+
+            choice = input("Choose field: ")
+
+            if choice == "1":
+                attendee["name"] = input("New Name: ")
+
+            elif choice == "2":
+                attendee["phone"] = input("New Phone: ")
+
+            elif choice == "3":
+                attendee["email"] = input("New Email: ")
+
+            else:
+                print("Invalid choice.")
+                return
+
+            print("Attendee updated successfully.")
+            return
+
+    print("Attendee not found.")
+
+
+# -----------------------------
+# Delete Attendee
+# -----------------------------
+def delete_attendee():
+    print("\n--- Delete Attendee ---")
+
+    event_name = input("Event Name: ")
+
+    event = find_event(event_name)
+
+    if not event:
+        print("Event not found.")
+        return
+
+    attendee_name = input("Attendee Name: ")
+
+    for attendee in event["attendees"]:
+
+        if attendee["name"].lower() == attendee_name.lower():
+            event["attendees"].remove(attendee)
+            print("Attendee deleted successfully.")
+            return
+
+    print("Attendee not found.")
+
+
+# -----------------------------
+# Print Schedule
+# -----------------------------
+def print_schedule():
+
+    print("\n========== EVENT SCHEDULE ==========")
+
+    if len(events) == 0:
+        print("No events available.")
+        return
+
+    for event in events:
+
+        print("------------------------------------")
+        print("Event Name :", event["name"])
+        print("Date       :", event["date"])
+        print("Time       :", event["time"])
+        print("Location   :", event["location"])
+        print("Description:", event["description"])
+
+        print("\nAttendees:")
+
+        if len(event["attendees"]) == 0:
+            print("  None")
+
+        else:
+            for i, attendee in enumerate(event["attendees"], start=1):
+                print(f"  {i}. {attendee['name']}")
+                print(f"     Phone: {attendee['phone']}")
+                print(f"     Email: {attendee['email']}")
+
+    print("------------------------------------")
+
+
+# -----------------------------
+# Main Menu
+# -----------------------------
+while True:
+
+    print("""
+===================================
+EVENT MANAGEMENT SYSTEM
+===================================
+1. Add Event
+2. Update Event
+3. Delete Event
+4. Register Attendee
+5. Update Attendee
+6. Delete Attendee
+7. Print Event Schedule
+8. Exit
+""")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        add_event()
+
+    elif choice == "2":
+        update_event()
+
+    elif choice == "3":
+        delete_event()
+
+    elif choice == "4":
+        add_attendee()
+
+    elif choice == "5":
+        update_attendee()
+
+    elif choice == "6":
+        delete_attendee()
+
+    elif choice == "7":
+        print_schedule()
+
+    elif choice == "8":
+        print("Thank you for using the Event Management System.")
+        break
+
+    else:
+        print("Invalid choice. Please try again.")
