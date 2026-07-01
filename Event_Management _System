@@ -1,22 +1,14 @@
 # Event Management System
-# ============================================
-
 events = []
 
-
-# -----------------------------
 # Find Event
-# -----------------------------
 def find_event(name):
     for event in events:
         if event["name"].lower() == name.lower():
             return event
     return None
 
-
-# -----------------------------
 # Check Event Clash
-# -----------------------------
 def check_clash(date, time, location):
     for event in events:
         if (event["date"] == date and
@@ -25,10 +17,7 @@ def check_clash(date, time, location):
             return True
     return False
 
-
-# -----------------------------
 # Add Event
-# -----------------------------
 def add_event():
     print("\n--- Add Event ---")
 
@@ -60,10 +49,7 @@ def add_event():
     events.append(event)
     print("Event added successfully!")
 
-
-# -----------------------------
 # Update Event
-# -----------------------------
 def update_event():
     print("\n--- Update Event ---")
 
@@ -124,10 +110,7 @@ def update_event():
 
     print("Event updated successfully.")
 
-
-# -----------------------------
 # Delete Event
-# -----------------------------
 def delete_event():
     print("\n--- Delete Event ---")
 
