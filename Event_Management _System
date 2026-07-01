@@ -26,7 +26,7 @@ def add_event():
     name = input("Event Name: ")
 
     if find_event(name):
-        print("Error: Event already exists.")
+        print("Event already exists.")
         return
 
     date = input("Date (DD/MM/YYYY): ")
