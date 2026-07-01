@@ -124,10 +124,7 @@ def delete_event():
     else:
         print("Event not found.")
 
-
-# -----------------------------
 # Add Attendee
-# -----------------------------
 def add_attendee():
     print("\n--- Register Attendee ---")
 
@@ -150,9 +147,7 @@ def add_attendee():
     print("Attendee registered successfully.")
 
 
-# -----------------------------
 # Update Attendee
-# -----------------------------
 def update_attendee():
     print("\n--- Update Attendee ---")
 
