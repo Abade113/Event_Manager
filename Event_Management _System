@@ -192,10 +192,7 @@ def update_attendee():
 
     print("Attendee not found.")
 
-
-# -----------------------------
 # Delete Attendee
-# -----------------------------
 def delete_attendee():
     print("\n--- Delete Attendee ---")
 
@@ -218,12 +215,8 @@ def delete_attendee():
 
     print("Attendee not found.")
 
-
-# -----------------------------
 # Print Schedule
-# -----------------------------
 def print_schedule():
-
     print("\n========== EVENT SCHEDULE ==========")
 
     if len(events) == 0:
@@ -231,7 +224,6 @@ def print_schedule():
         return
 
     for event in events:
-
         print("------------------------------------")
         print("Event Name :", event["name"])
         print("Date       :", event["date"])
@@ -243,7 +235,6 @@ def print_schedule():
 
         if len(event["attendees"]) == 0:
             print("  None")
-
         else:
             for i, attendee in enumerate(event["attendees"], start=1):
                 print(f"  {i}. {attendee['name']}")
@@ -252,10 +243,7 @@ def print_schedule():
 
     print("------------------------------------")
 
-
-# -----------------------------
 # Main Menu
-# -----------------------------
 while True:
 
     print("""
